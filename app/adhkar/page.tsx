@@ -6,12 +6,17 @@ import PageHead from "@/components/PageHead";
 import Tx from "@/components/Tx";
 import { firstArray, items, useApi } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { pick, pickField, useLang } from "@/lib/lang";
+import { pick, pickField, useLang, type Lang } from "@/lib/lang";
 
 type Doc = { sections: { repetitions: number; prayers: { arabic: string; description?: string; reference?: string }[] }[] };
 type Cat = { _id: string; name: string; display_name?: string; display_name_malayalam?: string; display_name_urdu?: string; parent?: string | null };
 type Dhikr = { _id: string; name?: string; arabic_text?: string; count?: number; malayalam?: string; english?: string; urdu?: string };
-const STATIC = [["morning_prayer", "Morning"], ["evening_prayer", "Evening"], ["after_salah", "After salah"]] as const;
+// morning and evening wording is the backend's own category names; the bundled after-salah list has no backend category to translate it
+const STATIC: readonly [string, Record<Lang, string>][] = [
+  ["morning_prayer", { english: "Morning", malayalam: "പ്രഭാതത്തിലെ ദിക്റുകൾ", urdu: "صبح کے اذکار" }],
+  ["evening_prayer", { english: "Evening", malayalam: "വൈകുന്നേരത്തെ ദിക്റുകൾ", urdu: "شام کے اذکار" }],
+  ["after_salah", { english: "After salah", malayalam: "നമസ്കാരശേഷമുള്ള ദിക്റുകൾ", urdu: "نماز کے بعد کے اذکار" }],
+];
 
 /** Tap-to-count chip for one dhikr; the count only lives on this page. */
 function Counter({ target }: { target?: number }) {
@@ -62,7 +67,7 @@ export default function Adhkar() {
   const cats = useApi<unknown>(token ? "/content/dhikr-categories?page=1&limit=50" : null);
   const children = firstArray<Cat>(cats.data).filter((c) => c.parent).sort((x, y) => Number(/morning/i.test(y.name)) - Number(/morning/i.test(x.name)));
   // signed in: the lists from your account; after-salah stays on the bundled list
-  const tabs = [...children.map((c) => ({ key: `s:${c._id}`, label: pickField(lang, c as unknown as Record<string, unknown>, "display_name") || c.name })), ...(children.length ? [{ key: "l:after_salah", label: "After salah" }] : STATIC.map(([k, l]) => ({ key: `l:${k}`, label: l })))];
+  const tabs = [...children.map((c) => ({ key: `s:${c._id}`, label: pickField(lang, c as unknown as Record<string, unknown>, "display_name") || c.name })), ...(children.length ? STATIC.slice(2) : STATIC).map(([k, l]) => ({ key: `l:${k}`, label: l[lang] }))];
   const [picked, setPicked] = useState("");
   const tab = tabs.some((t) => t.key === picked) ? picked : tabs[0].key;
   return (
