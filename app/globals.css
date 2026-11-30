@@ -458,7 +458,8 @@ html[data-theme="light"] .home-waves path { opacity: 0.1; }
 /* phones: same design, scaled down; cards two across */
 @media (max-width: 560px) {
   .home-hero { gap: 26px; margin-bottom: 30px; }
-  .home-date { font-size: 0.85rem; gap: 8px; margin-bottom: 18px; }
+  .home-date { font-size: min(0.85rem, 3.3vw); gap: 6px; margin-bottom: 18px; white-space: nowrap; max-width: 100%; }
+  .home-date svg { width: 15px; height: 15px; flex: none; }
   .home-greet { font-size: 2.1rem; }
   .nav-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .nav-card { min-height: 70px; padding: 10px; gap: 8px; font-size: 0.86rem; white-space: normal; line-height: 1.25; }
