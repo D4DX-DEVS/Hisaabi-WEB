@@ -37,7 +37,7 @@ function Body({ id }: { id: string }) {
       {dl.map((d) => (
         <div key={d._id ?? d.id} className="card" style={{ marginBottom: 12 }}>
           <div className="row"><b className="lime">{pickField(lang, d as unknown as Record<string, unknown>, "title")}</b>{d.count ? <span className="gold">×{d.count}</span> : null}<SaveBtn item={{ key: "dua:" + (d._id ?? d.id), kind: "dua", title: d.title, arabic: d.arabic_text, malayalam: d.malayalam, english: d.english }} /></div>
-                    {d.arabic_text && <p className="ar" style={{ fontSize: "1.6rem", margin: "8px 0", whiteSpace: "pre-line" }}>{tidy(d.arabic_text)}</p>}
+                    {d.arabic_text && <p className="ar ar-text" style={{ fontSize: "1.6rem", margin: "8px 0", whiteSpace: "pre-line" }}>{tidy(d.arabic_text)}</p>}
           <Tx text={pick(lang, d)} />
         </div>
       ))}

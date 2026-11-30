@@ -16,7 +16,7 @@ export default function Saved() {
       {list.map((s) => (
         <div key={s.key} className="card" style={{ marginBottom: 12 }}>
           <div className="row"><b className="lime">{s.title || s.kind}</b><SaveBtn item={s} /></div>
-          {s.arabic && <p className="ar" style={{ fontSize: "1.5rem", whiteSpace: "pre-line" }}>{tidy(s.arabic)}</p>}
+          {s.arabic && <p className="ar ar-text" style={{ fontSize: "1.5rem", whiteSpace: "pre-line" }}>{tidy(s.arabic)}</p>}
           {s.malayalam && <p>{s.malayalam}</p>}
           {s.english && <p className="muted">{s.english}</p>}
         </div>

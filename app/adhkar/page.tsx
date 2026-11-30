@@ -32,7 +32,7 @@ function Server({ catId }: { catId: string }) {
       {list.map((d) => (
         <div key={d._id} className="card" style={{ marginBottom: 12 }}>
           <div className="row"><b className="lime">{d.name}</b><Counter target={d.count} /></div>
-          <p className="ar" style={{ fontSize: "1.5rem", margin: "8px 0", whiteSpace: "pre-line" }}>{tidy(d.arabic_text)}</p>
+          <p className="ar ar-text" style={{ fontSize: "1.5rem", margin: "8px 0", whiteSpace: "pre-line" }}>{tidy(d.arabic_text)}</p>
           <Tx text={pick(lang, d)} />
         </div>
       ))}
@@ -48,7 +48,7 @@ function Local({ file }: { file: string }) {
       {docs[file]?.sections.map((s, i) => s.prayers.map((p, j) => (
         <div key={`${i}-${j}`} className="card" style={{ marginBottom: 12 }}>
           <div className="row"><b className="lime">{p.description}</b><Counter target={s.repetitions} /></div>
-          <p className="ar" style={{ fontSize: "1.5rem", margin: "8px 0", whiteSpace: "pre-line" }}>{tidy(p.arabic)}</p>
+          <p className="ar ar-text" style={{ fontSize: "1.5rem", margin: "8px 0", whiteSpace: "pre-line" }}>{tidy(p.arabic)}</p>
           {p.reference && <div className="muted">{p.reference}</div>}
         </div>
       )))}

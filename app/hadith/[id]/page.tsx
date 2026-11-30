@@ -27,7 +27,7 @@ function Body({ id }: { id: string }) {
       {error && <p style={{ color: "#ff6b60" }}>{error}</p>}
       {list.map((h) => (
         <div key={h._id} className="card" style={{ marginBottom: 12 }}>
-          {h.arabic_text && <p className="ar" style={{ fontSize: "1.5rem", whiteSpace: "pre-line" }}>{tidy(h.arabic_text)}</p>}
+          {h.arabic_text && <p className="ar ar-text" style={{ fontSize: "1.5rem", whiteSpace: "pre-line" }}>{tidy(h.arabic_text)}</p>}
           <Tx text={pick(lang, h as { english?: string; malayalam?: string; urdu?: string })} style={{ marginTop: 8 }} />
           {h.reported_by && <div className="gold" style={{ marginTop: 8, fontSize: ".85rem" }}>{h.reported_by}</div>}
           <div style={{ marginTop: 8 }}><SaveBtn item={{ key: "hadith:" + h._id, kind: "hadith", title: h.reported_by, arabic: h.arabic_text, malayalam: h.malayalam, english: h.english }} /></div>

@@ -51,7 +51,7 @@ function Body({ id }: { id: string }) {
               {d.count ? <span className="gold">×{d.count}</span> : null}
               <SaveBtn item={{ key: "special:" + e.id, kind: "dua", title, arabic: ar, malayalam: text(d, "translation", "malayalam"), english: text(d, "translation", "english") }} />
             </div>
-            {ar && <p className="ar" style={{ fontSize: "1.6rem", margin: "8px 0", whiteSpace: "pre-line" }}>{tidy(ar)}</p>}
+            {ar && <p className="ar ar-text" style={{ fontSize: "1.6rem", margin: "8px 0", whiteSpace: "pre-line" }}>{tidy(ar)}</p>}
             <Tx text={tr} />
             <Tx text={desc} muted style={{ marginTop: 6, fontSize: ".9rem" }} />
           </article>

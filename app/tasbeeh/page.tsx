@@ -65,7 +65,7 @@ function Guided() {
       <div style={{ display: "grid", placeItems: "center", gap: 20, textAlign: "center" }}>
         <button className="btn ghost" style={{ justifySelf: "start" }} onClick={() => { setActive(null); setCount(0); }}><ArrowLeft size={16} /> All tasbeehs</button>
         <h2 className="display" style={{ fontSize: "1.6rem" }}>{pickField(lang, active as unknown as Record<string, unknown>, "title")}</h2>
-        <p className="ar gold" style={{ fontSize: "1.8rem", maxWidth: 560 }}>{active.arabic_text}</p>
+        <p className="ar ar-text gold" style={{ fontSize: "1.8rem", maxWidth: 560 }}>{active.arabic_text}</p>
         <Tx text={pick(lang, active)} muted />
         <Ring count={count} goal={goal} onTap={() => setCount((c) => c + 1)} />
         <p className="muted">{active.isCountless ? "No fixed count. Recite as much as you like." : `Recite ${goal} times.`}</p>
@@ -81,7 +81,7 @@ function Guided() {
         {list.map((t) => (
           <button key={t.id} className="card" onClick={() => { setActive(t); setCount(0); }} style={{ textAlign: "left", cursor: "pointer", color: "inherit" }}>
             <div className="row"><b className="display" style={{ fontSize: "1.2rem" }}>{pickField(lang, t as unknown as Record<string, unknown>, "title")}</b><span className="gold">{t.isCountless ? "No limit" : `×${t.count}`}</span></div>
-            <p className="ar" style={{ fontSize: "1.4rem", margin: "6px 0" }}>{t.arabic_text}</p>
+            <p className="ar ar-text" style={{ fontSize: "1.4rem", margin: "6px 0" }}>{t.arabic_text}</p>
             <Tx text={pick(lang, t)} muted style={{ fontSize: ".9rem" }} />
           </button>
         ))}

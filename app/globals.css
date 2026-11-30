@@ -52,6 +52,8 @@ html[data-arfont="amiri"] { --ar-font: "Amiri Quran"; }
 html[data-arfont="uthmani"] { --ar-font: "Uthmani"; }
 html[data-arfont="naskh"] { --ar-font: var(--font-naskh); }
 html[data-arfont="lateef"] { --ar-font: var(--font-lateef); }
+/* dua, dhikr and hadith text always in Noto Naskh; the Arabic font setting is for headings and verses */
+.ar.ar-text { font-family: var(--font-naskh), serif; }
 /* translations follow their own size setting */
 .tr, .prose { zoom: var(--tr-scale, 1); }
 .display { font-family: var(--font-display), var(--font-ml), serif; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: lining-nums; }

@@ -31,7 +31,7 @@ function QuoteCard({ q, id, label }: { q: Q; id: string; label?: string }) {
   return (
     <div className="card" style={{ marginBottom: 12 }}>
       {label && <div className="gold" style={{ fontSize: ".85rem", marginBottom: 8 }}>{label}</div>}
-      {q.text && <p className="ar" style={{ fontSize: "1.5rem" }}>{q.text}</p>}
+      {q.text && <p className="ar ar-text" style={{ fontSize: "1.5rem" }}>{q.text}</p>}
       <Tx text={tr} />
       {(q.author || q.source) && <div className="gold" style={{ fontSize: ".85rem", marginTop: 6 }}>{q.author || q.source}</div>}
       <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
