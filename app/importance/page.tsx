@@ -30,7 +30,12 @@ function Body() {
           <h2 className={"display" + (lang === "urdu" ? " ur" : "")} dir={lang === "urdu" ? "rtl" : undefined} style={{ fontSize: "1.4rem", marginBottom: 10 }}>{pick(lang, it.title)}</h2>
           {it.verse?.trim() && <p className="ar gold" style={{ fontSize: "1.6rem", whiteSpace: "pre-line" }}>{tidy(it.verse)}</p>}
           <Html html={pick(lang, it.description)} />
-          {it.source?.trim() && <p className="muted" style={{ fontSize: ".85rem" }}>Source: {it.source.trim()}</p>}
+          {it.source?.trim() && (
+            <footer className="imp-source">
+              <span className="home-kicker muted">Source</span>
+              <p dir="auto" className={/[؀-ۿ]/.test(it.source) ? "ar" : "muted"}>{tidy(it.source)}</p>
+            </footer>
+          )}
         </article>
       ))}
     </>

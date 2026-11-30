@@ -201,6 +201,11 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--lime); }
 /* long text runs edge to edge of its card; hyphens keep narrow phone lines from opening wide word gaps */
 .prose, .tr { text-align: justify; hyphens: auto; }
 .prose h1, .prose h2, .prose h3 { text-align: start; }
+.prose p { margin-bottom: 1.1em; }
+.imp-source { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--hair); }
+.imp-source .home-kicker { display: block; margin-bottom: 8px; }
+.imp-source p { margin: 0; white-space: pre-line; text-align: justify; }
+.imp-source .ar { font-size: 1.2rem; line-height: 2.2; color: var(--ivory); opacity: 0.85; }
 .prose p { margin: 0 0 1em; } .prose h1, .prose h2, .prose h3 { font-family: var(--font-display), var(--font-ml), serif; margin: 1.2em 0 0.5em; line-height: 1.25; }
 .prose h2 { font-size: 1.4rem; } .prose h3 { font-size: 1.15rem; }
 .prose ul, .prose ol { margin: 0 0 1em 1.3em; } .prose li { margin-bottom: 0.4em; }
