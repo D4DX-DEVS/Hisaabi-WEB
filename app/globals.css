@@ -197,7 +197,7 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--lime); }
 .langs button { min-width: 44px; min-height: 34px; padding: 0 12px; border: 1px solid var(--hair); background: var(--surface); color: var(--muted); border-radius: 8px; font-size: 0.78rem; cursor: pointer; transition: all 0.25s var(--ease); }
 .langs button.on { background: var(--lime); border-color: var(--lime); color: #14212a; font-weight: 600; }
 .ur { font-family: var(--font-ur), var(--font-body), serif; line-height: 2.3; }
-.prose { max-width: 70ch; line-height: 1.8; }
+.prose { line-height: 1.8; }
 .prose p { margin: 0 0 1em; } .prose h1, .prose h2, .prose h3 { font-family: var(--font-display), var(--font-ml), serif; margin: 1.2em 0 0.5em; line-height: 1.25; }
 .prose h2 { font-size: 1.4rem; } .prose h3 { font-size: 1.15rem; }
 .prose ul, .prose ol { margin: 0 0 1em 1.3em; } .prose li { margin-bottom: 0.4em; }
@@ -352,7 +352,7 @@ html[data-theme="light"] .support { background: #fff; }
 @media (max-width: 860px) { .foot { flex-direction: column; text-align: center; margin-top: 44px; } .foot nav { justify-content: center; } }
 
 /* home: theme switch and settings in the top right corner (phones use the topbar and More sheet) */
-.main { position: relative; }
+.main { position: relative; overflow-x: clip; } /* the backdrop mosque hangs past the right edge; never let it scroll the page sideways */
 .home-actions { position: absolute; top: 18px; right: clamp(20px, 4vw, 56px); display: flex; gap: 10px; }
 @media (max-width: 860px) { .home-actions { display: none; } }
 
