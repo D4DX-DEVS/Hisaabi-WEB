@@ -18,6 +18,10 @@ export const metadata: Metadata = {
   description: "Your all-in-one Muslim companion",
   icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
   appleWebApp: { capable: true, title: "Hisaabi", statusBarStyle: "black-translucent" },
+  // link previews (WhatsApp, Telegram, X) read these, not the favicon
+  metadataBase: new URL("https://hisaabi.faith"),
+  openGraph: { type: "website", siteName: "Hisaabi", title: "Hisaabi", description: "Your all-in-one Muslim companion", url: "/", images: [{ url: "/icons/icon-512.png", width: 512, height: 512, alt: "Hisaabi" }] },
+  twitter: { card: "summary", title: "Hisaabi", description: "Your all-in-one Muslim companion", images: ["/icons/icon-512.png"] },
 };
 
 export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#edece4" }, { media: "(prefers-color-scheme: dark)", color: "#1a2a32" }] };
