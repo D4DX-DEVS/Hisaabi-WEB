@@ -1,21 +1,18 @@
 import Link from "next/link";
-import { motion } from "framer-motion";
-import Art, { type Scene } from "./Art";
+import { Bookmark, BookOpen, BookOpenText, Box, Cherry, ChevronRight, CircleDot, DoorClosed, Droplet, HandHeart, Lamp, Landmark, Leaf, MessageSquare, Moon, Star, type LucideIcon } from "lucide-react";
+import type { Scene } from "./Art";
 
-/** Photo card with the title set over a dark fade, linking to a page. */
-const MotionLink = motion.create(Link);
+// each picture scene gets a matching line icon, so section cards look like the ones on Home
+const ICON: Record<Scene, LucideIcon> = { mosque: Landmark, lantern: Lamp, beads: CircleDot, kaaba: Box, book: BookOpen, dates: Cherry, arch: DoorClosed, moon: Moon, drop: Droplet, leaf: Leaf, star: Star, hands: HandHeart, mushaf: BookOpenText, chat: MessageSquare, bookmark: Bookmark };
 
-export default function ImageTile({ href, img, scene, hue, title, sub, ratio = "4 / 3", className = "", enterDelay }: { href: string; img?: string; scene?: Scene; hue?: number; title: string; sub?: string; ratio?: string; className?: string; enterDelay?: number }) {
+/** Section card: icon, title and an arrow, linking to a page. */
+export default function ImageTile({ href, scene, title, sub }: { href: string; img?: string; scene?: Scene; hue?: number; title: string; sub?: string; ratio?: string; className?: string; enterDelay?: number }) {
+  const Icon = scene ? ICON[scene] : BookOpen;
   return (
-    <MotionLink href={href} className={`tile ${className}`} style={{ aspectRatio: ratio }} initial={enterDelay === undefined ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: enterDelay ?? 0, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
-      {scene ? <Art scene={scene} hue={hue} /> : (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={img} alt="" loading="lazy" />
-      )}
-      <div className="tile-label">
-        <span className="display">{title}</span>
-        {sub && <small>{sub}</small>}
-      </div>
-    </MotionLink>
+    <Link href={href} className="nav-card wrap">
+      <span className="nav-ic"><Icon size={26} strokeWidth={1.5} aria-hidden /></span>
+      <span style={{ display: "grid", gap: 2, minWidth: 0 }}>{title}{sub && <small className="muted">{sub}</small>}</span>
+      <ChevronRight size={18} className="nav-go" aria-hidden />
+    </Link>
   );
 }
