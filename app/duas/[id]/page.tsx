@@ -17,15 +17,13 @@ import type { Cat } from "../page";
 
 type Dua = { _id?: string; id?: string; title?: string; title_malayalam?: string; arabic_text?: string; count?: number; malayalam?: string; english?: string };
 
-function Body({ id }: { id: string }) {
+const parentId = (c: Cat) => { const p = c.parent as string | { _id?: string; id?: string } | null | undefined; return typeof p === "object" && p ? p._id ?? p.id : p; };
+const idOf = (c: Cat) => c._id ?? c.id;
+
+function Body({ id, all, subs }: { id: string; all: Cat[]; subs: { loading: boolean; error: string } }) {
   const { lang } = useLang();
-  // the backend ignores ?parent=, so take the full list (the same one /duas loads) and keep this category's children
-  const subs = useApi<unknown>("/content/dua-categories?page=1&limit=200");
   const duas = useApi<unknown>(`/content/duas?category=${id}&page=1&limit=50`);
-  const sc = items<Cat>(subs.data, "dua_categories").filter((c) => {
-    const p = c.parent as string | { _id?: string; id?: string } | null | undefined;
-    return (typeof p === "object" && p ? p._id ?? p.id : p) === id;
-  });
+  const sc = all.filter((c) => parentId(c) === id);
   const dl = items<Dua>(duas.data, "duas");
   return (
     <>
@@ -47,13 +45,19 @@ function Body({ id }: { id: string }) {
 
 export default function DuaCategory() {
   const id = useParams<{ id: string }>().id;
+  const { lang } = useLang();
+  // the backend ignores ?parent=, so take the full list (the same one /duas loads) and pick out this category's children and parent
+  const subs = useApi<unknown>("/content/dua-categories?page=1&limit=200");
+  const all = items<Cat>(subs.data, "dua_categories");
+  const me = all.find((c) => idOf(c) === id);
+  const parent = me && all.find((c) => idOf(c) === parentId(me));
   return (
     <>
       <Title text="Duas" />
-      <Link href="/duas" className="back"><ArrowLeft size={14} /> All duas</Link>
+      <Link href={parent ? `/duas/${idOf(parent)}` : "/duas"} className="back"><ArrowLeft size={14} /> {parent ? pickField(lang, parent as unknown as Record<string, unknown>, "name") : "All duas"}</Link>
       <ContentBar />
       <h1 className="h1" style={{ marginTop: 8 }}>Duas</h1>
-      <Gate><Body id={id} /></Gate>
+      <Gate><Body id={id} all={all} subs={subs} /></Gate>
     </>
   );
 }
