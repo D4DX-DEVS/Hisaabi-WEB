@@ -33,7 +33,7 @@ export default function Names() {
         {f.map((n) => (
           <div key={n.i} className="card" style={{ textAlign: "center" }}>
             <div style={{ display: "grid", placeItems: "center" }}><Medal n={n.i} /></div>
-            <div className="ar gold" style={{ fontSize: "2.4rem", lineHeight: 1.6 }}>{n.ar}</div>
+            <div className="ar gold" style={{ fontSize: "2.4rem", lineHeight: 2, marginBottom: 10 }}>{n.ar}</div>
             {n.translit && <b className="display" style={{ fontSize: "1.3rem" }}>{n.translit}</b>}
             <p className={lang === "urdu" ? "ur muted" : "muted"} dir={lang === "urdu" ? "rtl" : undefined}>{pick(lang, n.meaning)}</p>
             {n.note && <p className="muted" style={{ fontSize: ".8rem", marginTop: 8, whiteSpace: "pre-line" }}>{n.note}</p>}
