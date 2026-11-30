@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { CalendarDays, ChevronRight, MoonStar, Settings as Cog, Sun } from "lucide-react";
 import { useAppearance } from "@/lib/appearance";
-import PrayerRing from "@/components/PrayerRing";
+import SunDial from "@/components/SunDial";
 import Banner from "@/components/Banner";
 import { SECTION_SCENE } from "@/lib/images";
 import { GROUPS } from "@/components/Shell";
-import { usePrayerSettings } from "@/lib/prayer";
+import { dayView, usePrayerSettings } from "@/lib/prayer";
 import { items, useApi } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { pick, useLang } from "@/lib/lang";
@@ -53,6 +53,7 @@ export default function Home() {
   const { s, loc, err } = usePrayerSettings();
   const [now, setNow] = useState(() => new Date());
   useEffect(() => { const t = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(t); }, []);
+  const v = loc ? dayView(loc, s, now) : null;
   const tiles = GROUPS.flatMap((g) => g.items).filter(([h]) => SECTION_SCENE[h] && h !== "/saved");
 
   const { update } = useAppearance();
@@ -120,7 +121,7 @@ export default function Home() {
           </div>
         )}
         <div style={{ display: "grid", placeItems: "center" }}>
-          {loc ? <PrayerRing loc={loc} s={s} now={now} /> : (
+          {v ? <SunDial times={v.times} now={now} next={v.next} remaining={v.remaining} delay={intro ? 0.9 : 0} /> : (
             <Link href="/prayer" className="card" style={{ textAlign: "center", maxWidth: 320 }}>
               <b className="display" style={{ fontSize: "1.5rem" }}>See today&apos;s prayer times</b>
               <p className="muted" style={{ marginTop: 6 }}>{err || "Allow location, or enter coordinates."}</p>
@@ -131,17 +132,7 @@ export default function Home() {
 
       <Banner />
 
-      {/* phones: small icon cards, three across, like the app's More screen */}
-      <div className="icon-grid">
-        {tiles.map(([href, Icon, label], i) => (
-          <Link key={href} href={href} className="icon-card" style={intro ? { animation: `icon-rise 0.7s var(--ease) ${2.1 + Math.min(i, 14) * 0.04}s both` } : undefined}>
-            <span className="icon-box"><Icon size={24} strokeWidth={1.6} /></span>
-            <span className="icon-label">{label}</span>
-          </Link>
-        ))}
-      </div>
-
-      <div className="grid tiles-desktop nav-cards">
+      <div className="grid nav-cards">
         {tiles.map(([href, Icon, label]) => (
           <Link key={href} href={href} className="nav-card">
             <span className="nav-ic"><Icon size={26} strokeWidth={1.5} aria-hidden /></span>
