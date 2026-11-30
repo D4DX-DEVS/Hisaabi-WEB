@@ -5,7 +5,8 @@ import Gate from "@/components/Gate";
 import PageHead from "@/components/PageHead";
 import { items, useApi } from "@/lib/api";
 import { catScene } from "@/lib/images";
-import { pickField, useLang } from "@/lib/lang";
+import { useLang } from "@/lib/lang";
+import { libraryName } from "@/lib/libraryNames";
 
 export type LibCat = { id: string; name: string; name_malayalam?: string; name_urdu?: string };
 
@@ -18,7 +19,7 @@ function List() {
       {loading && <Loading />}
       {error && <p style={{ color: "var(--danger)" }}>{error}</p>}
       <div className="grid">
-        {cats.map((c) => <ImageTile key={c.id} href={`/library/${c.id}`} title={pickField(lang, c, "name")} {...catScene(c.name)} />)}
+        {cats.map((c) => <ImageTile key={c.id} href={`/library/${c.id}`} title={libraryName(lang, c)} {...catScene(c.name)} />)}
       </div>
     </>
   );

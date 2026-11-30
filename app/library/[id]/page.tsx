@@ -8,7 +8,8 @@ import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import Gate from "@/components/Gate";
 import { items, useApi } from "@/lib/api";
-import { pick, pickField, useLang } from "@/lib/lang";
+import { pick, useLang } from "@/lib/lang";
+import { libraryName } from "@/lib/libraryNames";
 
 type Entry = { id: string; title?: { english?: string; malayalam?: string; urdu?: string } };
 type Res = { entries?: Entry[]; category?: Record<string, string>; total_pages?: number };
@@ -20,15 +21,15 @@ function Body({ id }: { id: string }) {
   const list = items<Entry>(data, "entries");
   return (
     <>
-      <Title text={data?.category ? pickField(lang, data.category, "name") : "Library"} />
-      <h1 className="h1" style={{ marginTop: 8 }}>{data?.category ? pickField(lang, data.category, "name") : "Library"}</h1>
+      <Title text={data?.category ? libraryName(lang, data.category) : "Library"} />
+      <h1 className="h1" style={{ marginTop: 8 }}>{data?.category ? libraryName(lang, data.category) : "Library"}</h1>
       <div style={{ height: 22 }} />
       {loading && <Loading />}
       {error && <p style={{ color: "var(--danger)" }}>{error}</p>}
       {!loading && !error && list.length === 0 && <p className="muted">No articles in this category yet.</p>}
       <div style={{ display: "grid", gap: 10 }}>
         {list.map((e) => (
-          <Link key={e.id} href={`/library/entry/${e.id}`} className="card" style={{ padding: "16px 20px" }}>
+          <Link key={e.id} href={`/library/entry/${e.id}`} prefetch={false} className="card" style={{ padding: "16px 20px" }}>
             <span className={"display" + (lang === "urdu" ? " ur" : "")} dir={lang === "urdu" ? "rtl" : undefined} style={{ fontSize: "1.2rem" }}>{pick(lang, e.title) || "Untitled"}</span>
           </Link>
         ))}
