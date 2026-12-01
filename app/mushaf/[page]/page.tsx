@@ -83,12 +83,12 @@ export default function MushafReader() {
   const audio = audioFor?.sura === suraId ? audioFor?.url : "";
 
   return (
-    <>
+    <div className="m-col">
       <Title text={`${sura?.nameMal ?? "Quran"} · page ${n}`} />
       <div className="row" style={{ marginBottom: 16, flexWrap: "wrap" }}>
         <div>
-          <h1 className="h1">{sura?.nameMal ?? "Quran"}</h1>
-          <p className="muted">Page {n} of 604{ready?.data ? `, Juz ${ready.data.juz}` : ""}</p>
+          <h1 className="h1 m-title">{sura?.nameMal ?? "Quran"}</h1>
+          <p className="muted">Page {n} of 604{ready?.data && n <= 2 ? `, Juz ${ready.data.juz}` : ""}</p>
         </div>
         <div className="mushaf-tools">
           <select className="inp" aria-label="Go to surah" value="" onChange={(e) => { const s = surahs.find((x) => x.id === Number(e.target.value)); if (s) router.push(`/mushaf/${s.startPage}`); }}>
@@ -108,7 +108,7 @@ export default function MushafReader() {
         </div>
       </div>
 
-      {audio && <audio controls src={audio} aria-label="Recitation of this surah" style={{ marginBottom: 16 }} />}
+      {audio && <audio controls src={audio} aria-label="Recitation of this surah" className="m-audio" />}
 
       <motion.div key={ready ? `p${n}` : "loading"} ref={pageRef} className="mushaf" style={{ containerType: "inline-size" }} initial={{ opacity: 0, x: ready ? ready.dir * 36 : 0 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
         {!ready && <p className="muted" style={{ textAlign: "center", padding: 60 }}>Loading page {n}…</p>}
@@ -140,6 +140,6 @@ export default function MushafReader() {
         <span className="muted">{n}</span>
         <Link className={"btn" + (n <= 1 ? " off" : "")} href={`/mushaf/${Math.max(1, n - 1)}`} aria-label="Previous page">Previous <ChevronRight size={16} /></Link>
       </div>
-    </>
+    </div>
   );
 }
