@@ -2,7 +2,7 @@
 import Title from "@/components/Title";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Bookmark, ChevronLeft, ChevronRight } from "lucide-react";
 import { useMushafMarks } from "@/lib/mushafMarks";
@@ -14,7 +14,7 @@ const RECITER = process.env.NEXT_PUBLIC_QURAN_RECITER_ID;
 // the page template remounts this screen on every navigation, so the last page shown lives outside it
 let shown = 0;
 
-type Surah = { id: number; nameMal: string; startPage: number };
+type Surah = { id: number; nameMal: string; startPage: number; glyph?: string };
 type State = { page: number; data?: MushafPage; fontOk?: boolean; dir: 1 | 0 | -1 };
 
 export default function MushafReader() {
@@ -25,6 +25,7 @@ export default function MushafReader() {
   const [jump, setJump] = useState("");
   const { marks, toggle } = useMushafMarks();
   const marked = marks.includes(n);
+  const pageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { fetch("/data/surahs.json").then((r) => r.json()).then(setSurahs); }, []);
   useEffect(() => {
@@ -55,6 +56,18 @@ export default function MushafReader() {
   }, [n, router]);
 
   const ready = st?.page === n ? st : null;
+  // like the app: lines keep their natural word spacing, and the type is sized so the widest line fills the page width (pages 1 and 2 stay a little smaller, centred)
+  useLayoutEffect(() => {
+    const box = pageRef.current;
+    if (!box || !ready?.fontOk) return;
+    box.style.setProperty("--mfs", "1");
+    let k = Infinity;
+    box.querySelectorAll<HTMLElement>(".m-line").forEach((l) => {
+      const natural = Array.from(l.children).reduce((w, c) => w + c.getBoundingClientRect().width, 0);
+      if (natural > 0) k = Math.min(k, l.clientWidth / natural);
+    });
+    if (Number.isFinite(k)) box.style.setProperty("--mfs", String(Math.min(n <= 2 ? 1.15 : 1.4, Math.max(0.7, k * 0.995))));
+  }, [ready, n]);
   // a surah that begins partway down the page owns the heading, otherwise the surah the page opens in
   const headSura = ready?.data?.lines.find((l) => l.l === -1)?.s ?? ready?.data?.sura;
   const sura = surahs.find((s) => s.id === headSura);
@@ -97,25 +110,29 @@ export default function MushafReader() {
 
       {audio && <audio controls src={audio} aria-label="Recitation of this surah" style={{ marginBottom: 16 }} />}
 
-      <motion.div key={ready ? `p${n}` : "loading"} className="mushaf" style={{ containerType: "inline-size" }} initial={{ opacity: 0, x: ready ? ready.dir * 36 : 0 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
+      <motion.div key={ready ? `p${n}` : "loading"} ref={pageRef} className="mushaf" style={{ containerType: "inline-size" }} initial={{ opacity: 0, x: ready ? ready.dir * 36 : 0 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
         {!ready && <p className="muted" style={{ textAlign: "center", padding: 60 }}>Loading page {n}…</p>}
         {ready && !ready.fontOk && (
           <p style={{ textAlign: "center", padding: 40 }}>
             This page&apos;s font couldn&apos;t be loaded. Check your connection and reload, or <Link href="/quran" className="gold">read by surah</Link>.
           </p>
         )}
-        {ready?.fontOk && ready.data?.lines.map((ln, i) => {
+        {ready?.fontOk && n > 2 && (
+          <div className="m-top">
+            <span>Juz {ready.data?.juz}</span>
+            <span style={{ fontFamily: "QCF_BSML" }}>{sura?.glyph}</span>
+          </div>
+        )}
+        {ready?.fontOk && <div className="m-rows">{ready.data?.lines.map((ln, i) => {
           if (ln.l <= 0) return (
             <div key={i} className={ln.l === -1 ? "m-head" : "m-bism"} style={{ fontFamily: "QCF_BSML" }}>{ln.t}</div>
           );
-          const glyphs = Array.from(ln.t);
-          const center = n <= 2 || glyphs.length < 7;
           return (
-            <div key={i} className="m-line" style={{ fontFamily: family, justifyContent: center ? "center" : "space-between", gap: center ? "1.4cqw" : 0 }}>
-              {glyphs.map((g, k) => <span key={k}>{g}</span>)}
+            <div key={i} className="m-line" style={{ fontFamily: family }}>
+              {Array.from(ln.t).map((g, k) => <span key={k}>{g}</span>)}
             </div>
           );
-        })}
+        })}</div>}
       </motion.div>
 
       <div className="row" style={{ marginTop: 20 }}>
