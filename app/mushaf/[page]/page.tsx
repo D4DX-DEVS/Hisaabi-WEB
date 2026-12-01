@@ -123,7 +123,7 @@ export default function MushafReader() {
             <span style={{ fontFamily: "QCF_BSML" }}>{sura?.glyph}</span>
           </div>
         )}
-        {ready?.fontOk && <div className="m-rows">{ready.data?.lines.map((ln, i) => {
+        {ready?.fontOk && <div className={"m-rows" + (n > 2 ? " full" : "")}>{ready.data?.lines.map((ln, i) => {
           if (ln.l <= 0) return (
             <div key={i} className={ln.l === -1 ? "m-head" : "m-bism"} style={{ fontFamily: "QCF_BSML" }}>{ln.t}</div>
           );
