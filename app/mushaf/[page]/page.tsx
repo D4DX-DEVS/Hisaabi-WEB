@@ -18,7 +18,7 @@ const SIZE_KEY = "hisaabi.mushaf.size";
 // the page template remounts this screen on every navigation, so the last page shown lives outside it
 let shown = 0;
 
-type Surah = { id: number; nameMal: string; startPage: number; glyph?: string };
+type Surah = { id: number; nameMal: string; startPage: number; glyph?: string; ayas?: number; makki?: boolean };
 type State = { page: number; data?: MushafPage; fontOk?: boolean; dir: 1 | 0 | -1 };
 
 export default function MushafReader() {
@@ -147,7 +147,10 @@ export default function MushafReader() {
         )}
         {ready?.fontOk && <div className={"m-rows" + (n > 2 ? " full" : "")}>{ready.data?.lines.map((ln, i) => {
           if (ln.l <= 0) return (
-            <div key={i} className={ln.l === -1 ? "m-head" : "m-bism"} style={{ fontFamily: "QCF_BSML" }}>{ln.t}</div>
+            <div key={i} className={ln.l === -1 ? "m-head" : "m-bism"} style={{ fontFamily: "QCF_BSML" }}>
+              {ln.l === -1 && (() => { const h = surahs.find((x) => x.id === ln.s); return h?.ayas ? <span className="m-meta"><span>{h.ayas} ayahs</span><span>{h.makki ? "Makkiyah" : "Madaniyah"}</span></span> : null; })()}
+              {ln.t}
+            </div>
           );
           return (
             <div key={i} className="m-line" style={{ fontFamily: family }}>

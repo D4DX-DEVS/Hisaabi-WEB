@@ -206,12 +206,13 @@ audio::-webkit-media-controls-current-time-display, audio::-webkit-media-control
   .mushaf { padding: 22px 6px 18px; margin-inline: -10px; border-radius: 12px; }
   .m-top { margin-inline: 10px; }
 }
+.m-meta { position: absolute; inset: 0 5%; display: flex; align-items: center; justify-content: space-between; font: 600 calc(var(--fs) * 0.27)/1.2 system-ui, sans-serif; color: var(--gold); pointer-events: none; }
 .m-top { display: flex; justify-content: space-between; align-items: center; direction: ltr; margin: -12px 2px 12px; padding-bottom: 10px; border-bottom: 1px solid var(--hair); font-size: calc(var(--fs) * 0.42); color: var(--muted); }
 .m-top span:last-child { font-size: calc(var(--fs) * 0.6); }
 /* every row is one equal slot; from page 3 a page is 15 slots tall, like the app (pages 1 and 2 are just their own 8 rows) */
 .m-rows.full { min-height: calc(var(--fs) * 2 * 15); }
 .m-line { display: flex; justify-content: center; direction: ltr; align-items: center; font-size: var(--fs); height: calc(var(--fs) * 2); color: var(--ivory); white-space: nowrap; }
-.m-head { display: flex; align-items: center; justify-content: center; direction: ltr; height: calc(var(--fs) * 2 - 12px); font-size: calc(var(--fs) * 0.98); line-height: 1; color: var(--gold); border: 1px solid var(--hair); border-radius: 10px; background: var(--gold-soft); margin: 6px 0; }
+.m-head { position: relative; display: flex; align-items: center; justify-content: center; direction: ltr; height: calc(var(--fs) * 2 - 12px); font-size: calc(var(--fs) * 0.98); line-height: 1; color: var(--gold); border: 1px solid var(--hair); border-radius: 10px; background: var(--gold-soft); margin: 6px 0; }
 .m-bism { display: flex; align-items: center; justify-content: center; direction: ltr; height: calc(var(--fs) * 2); font-size: calc(var(--fs) * 0.98); line-height: 1; color: var(--ivory); }
 .btn.off { opacity: 0.4; pointer-events: none; }
 
