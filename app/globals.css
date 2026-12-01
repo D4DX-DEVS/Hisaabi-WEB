@@ -186,7 +186,8 @@ audio::-webkit-media-controls-current-time-display, audio::-webkit-media-control
 
 /* ---------- mushaf page ---------- */
 /* title, controls, audio, the page and the page turner share one centred column */
-.m-col { max-width: calc(560px * var(--msz, 1)); margin: 0 auto; }
+/* width = size x 560px on wide screens; on a phone size 1 is the full width, below 1 it shrinks, above 1 it cannot grow */
+.m-col { max-width: min(calc(560px * var(--msz, 1)), calc(100% * min(var(--msz, 1), 1))); margin: 0 auto; }
 .m-size { display: flex; gap: 6px; }
 .m-size .btn:disabled { opacity: 0.4; pointer-events: none; }
 /* wide screens: the controls sit in one row under the title, the surah picker takes the spare width */

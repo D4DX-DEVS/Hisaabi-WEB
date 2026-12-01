@@ -37,7 +37,9 @@ export default function MushafReader() {
   useEffect(() => {
     const parent = colRef.current?.parentElement;
     if (!parent) return;
-    const check = () => setMaxed(560 * size >= parent.clientWidth - 1);
+    // same width rule as the stylesheet: does the next size up actually make the card wider?
+    const width = (z: number) => Math.min(560 * z, parent.clientWidth * Math.min(z, 1));
+    const check = () => { const next = SIZES[SIZES.indexOf(size) + 1]; setMaxed(next === undefined || width(next) <= width(size) + 1); };
     check();
     window.addEventListener("resize", check);
     return () => window.removeEventListener("resize", check);
