@@ -11,6 +11,10 @@ import { loadBsml, loadPageFont, familyFor, type MushafPage } from "@/lib/mushaf
 const QURAN_API = process.env.NEXT_PUBLIC_QURAN_API_URL;
 const RECITER = process.env.NEXT_PUBLIC_QURAN_RECITER_ID;
 
+// reader text size: a multiplier on the card width (the verses scale with it); the choice is kept in this browser
+const SIZES = [0.8, 0.9, 1, 1.15, 1.3, 1.5];
+const SIZE_KEY = "hisaabi.mushaf.size";
+
 // the page template remounts this screen on every navigation, so the last page shown lives outside it
 let shown = 0;
 
@@ -26,6 +30,18 @@ export default function MushafReader() {
   const { marks, toggle } = useMushafMarks();
   const marked = marks.includes(n);
   const pageRef = useRef<HTMLDivElement>(null);
+  const colRef = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState(() => { try { const v = Number(localStorage.getItem(SIZE_KEY)); return SIZES.includes(v) ? v : 1; } catch { return 1; } });
+  const [maxed, setMaxed] = useState(false); // on a phone the card already fills the screen, so there is nothing to grow into
+  const resize = (v: number) => { setSize(v); try { localStorage.setItem(SIZE_KEY, String(v)); } catch {} };
+  useEffect(() => {
+    const parent = colRef.current?.parentElement;
+    if (!parent) return;
+    const check = () => setMaxed(560 * size >= parent.clientWidth - 1);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, [size]);
 
   useEffect(() => { fetch("/data/surahs.json").then((r) => r.json()).then(setSurahs); }, []);
   useEffect(() => {
@@ -83,7 +99,7 @@ export default function MushafReader() {
   const audio = audioFor?.sura === suraId ? audioFor?.url : "";
 
   return (
-    <div className="m-col">
+    <div className="m-col" ref={colRef} style={{ "--msz": size } as React.CSSProperties}>
       <Title text={`${sura?.nameMal ?? "Quran"} · page ${n}`} />
       <div className="row" style={{ marginBottom: 16, flexWrap: "wrap" }}>
         <div>
@@ -91,6 +107,10 @@ export default function MushafReader() {
           <p className="muted">Page {n} of 604{ready?.data && n <= 2 ? `, Juz ${ready.data.juz}` : ""}</p>
         </div>
         <div className="mushaf-tools">
+          <div className="m-size" role="group" aria-label="Text size">
+            <button type="button" className="btn ghost sm" aria-label="Smaller text" disabled={size <= SIZES[0]} onClick={() => resize(SIZES[SIZES.indexOf(size) - 1])}>A−</button>
+            <button type="button" className="btn ghost sm" aria-label="Larger text" disabled={size >= SIZES[SIZES.length - 1] || maxed} onClick={() => resize(SIZES[SIZES.indexOf(size) + 1])}>A+</button>
+          </div>
           <select className="inp" aria-label="Go to surah" value="" onChange={(e) => { const s = surahs.find((x) => x.id === Number(e.target.value)); if (s) router.push(`/mushaf/${s.startPage}`); }}>
             <option value="">Go to surah</option>
             {surahs.map((s) => <option key={s.id} value={s.id}>{s.id}. {s.nameMal}</option>)}
