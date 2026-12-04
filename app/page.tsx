@@ -78,7 +78,7 @@ export default function Home() {
           <motion.div initial="hide" animate="show" variants={{ show: { transition: { staggerChildren: 0.18 } } }}>
             <motion.div variants={RISE}>{dateRow}</motion.div>
             <motion.p variants={RISE} className="gold home-kicker">Today&apos;s quote</motion.p>
-            {quote.text && <motion.p variants={RISE} className="ar ar-text" style={{ fontSize: "clamp(1.3rem, 1.9vw, 1.75rem)", lineHeight: 1.85, color: "var(--gold)", textAlign: "right", whiteSpace: "pre-line" }}>{quote.text.trim()}</motion.p>}
+            {quote.text && <motion.p variants={RISE} className="ar ar-text" style={{ fontSize: "clamp(1.3rem, 1.9vw, 1.75rem)", lineHeight: 1.85, color: "var(--gold)", textAlign: "right", width: "fit-content", maxWidth: "100%", marginRight: "auto", whiteSpace: "pre-line" }}>{quote.text.trim()}</motion.p>}
             <motion.p variants={RISE} className={"display" + (lang === "urdu" ? " ur" : "")} dir={lang === "urdu" ? "rtl" : undefined} style={{ fontSize: "clamp(1.05rem, 1.4vw, 1.3rem)", lineHeight: lang === "urdu" ? 2 : 1.35, color: "var(--ivory)", marginTop: 6 }}>{quoteText}</motion.p>
             <motion.span variants={RISE} className="home-accent" />
           </motion.div>
