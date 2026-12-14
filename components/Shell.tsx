@@ -1,21 +1,23 @@
 "use client";
 import Backdrop from "./Backdrop";
+import { uiIcon, type IconType } from "./UiIcon";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, Suspense, useEffect, useState, useSyncExternalStore } from "react";
 import PwaBoot from "./PwaBoot";
 import { MotionConfig, motion } from "framer-motion";
 import {
-  Bot, BookOpen, BookText, Flower2, Lightbulb, CircleDot, Clock, Home, Library, Moon, Quote, Scroll, Sparkles, Settings as Cog, Star, UserRound, MessageSquare, Heart, ChevronLeft, ChevronRight, Info, Mail, ShieldCheck, HandHeart, LayoutGrid, X,
-  type LucideIcon,
+  Clock, Home, Settings as Cog, Star, UserRound, Heart, ChevronLeft, ChevronRight, Info, Mail, ShieldCheck, LayoutGrid, X,
 } from "lucide-react";
 
-type Item = readonly [href: string, Icon: LucideIcon, label: string];
+type Item = readonly [href: string, Icon: IconType, label: string];
+const [QuranIc, TasbeehIc, DuasIc, AdhkarIc, NamesIc, HadithIc, QuotesIc, LibraryIc, ImportanceIc, SpecialIc, RamadanIc, FeedbackIc, AssistantIc] =
+  ["quran", "tasbeeh", "duas", "adhkar", "names", "hadith", "quotes", "library", "importance", "special", "ramadan", "feedback", "assistant"].map(uiIcon);
 export const GROUPS: { title: string; items: Item[] }[] = [
-  { title: "Daily", items: [["/", Home, "Home"], ["/prayer", Clock, "Prayer times"], ["/quran", BookOpen, "Quran"], ["/tasbeeh", CircleDot, "Tasbeeh"]] },
-  { title: "Remembrance", items: [["/duas", HandHeart, "Duas"], ["/adhkar", Scroll, "Adhkar"], ["/names", Sparkles, "Names of Allah"], ["/hadith", Library, "Hadith"], ["/quotes", Quote, "Quotes"]] },
-  { title: "Learn", items: [["/library", BookText, "Library"], ["/importance", Lightbulb, "Importance"], ["/special", Flower2, "Special duas"], ["/ramadan", Moon, "Ramadan"]] },
-  { title: "Help", items: [["/feedback", MessageSquare, "Feedback"], ["/about", Info, "About"], ["/contact", Mail, "Contact"], ["/privacy", ShieldCheck, "Privacy"], ["/ai", Bot, "Assistant"]] },
+  { title: "Daily", items: [["/", Home, "Home"], ["/prayer", Clock, "Prayer times"], ["/quran", QuranIc, "Quran"], ["/tasbeeh", TasbeehIc, "Tasbeeh"]] },
+  { title: "Remembrance", items: [["/duas", DuasIc, "Duas"], ["/adhkar", AdhkarIc, "Adhkar"], ["/names", NamesIc, "Names of Allah"], ["/hadith", HadithIc, "Hadith"], ["/quotes", QuotesIc, "Quotes"]] },
+  { title: "Learn", items: [["/library", LibraryIc, "Library"], ["/importance", ImportanceIc, "Importance"], ["/special", SpecialIc, "Special duas"], ["/ramadan", RamadanIc, "Ramadan"]] },
+  { title: "Help", items: [["/feedback", FeedbackIc, "Feedback"], ["/about", Info, "About"], ["/contact", Mail, "Contact"], ["/privacy", ShieldCheck, "Privacy"], ["/ai", AssistantIc, "Assistant"]] },
   { title: "You", items: [["/saved", Star, "Saved"], ["/settings", Cog, "Settings"], ["/login", UserRound, "Account"]] },
 ];
 export const NAV = GROUPS.flatMap((g) => g.items);
@@ -23,7 +25,7 @@ export const NAV = GROUPS.flatMap((g) => g.items);
 // the Quran is read as Mushaf pages, so those pages belong to the Quran entry
 const isOn = (p: string, href: string) => (href === "/" ? p === "/" : p.startsWith(href) || (href === "/quran" && p.startsWith("/mushaf")));
 // the four sections people open most; everything else is under "More" on phones
-const TABS: Item[] = [["/", Home, "Home"], ["/prayer", Clock, "Prayer"], ["/quran", BookOpen, "Quran"], ["/duas", HandHeart, "Duas"]];
+const TABS: Item[] = [["/", Home, "Home"], ["/prayer", Clock, "Prayer"], ["/quran", QuranIc, "Quran"], ["/duas", DuasIc, "Duas"]];
 
 function NavLinks() {
   const p = usePathname();
