@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title: "Hisaabi", description: "Your all-in-one Muslim companion", images: ["/icons/icon-512.png"] },
 };
 
-export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#edece4" }, { media: "(prefers-color-scheme: dark)", color: "#1a2a32" }] };
+export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#edece4" }, { media: "(prefers-color-scheme: dark)", color: "#0a2a1c" }] };
 
 // sets the saved theme on <html> before the first paint, so a light-mode visitor never sees a dark flash
 const THEME_BOOT = `try{history.scrollRestoration="manual"}catch(e){}try{var t=JSON.parse(localStorage.getItem("hisaabi.appearance")||"{}").mode||"system";if(t==="system")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){}`;
