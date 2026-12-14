@@ -26,7 +26,7 @@
 html { color-scheme: dark; }
 body {
   min-height: 100vh;
-  background: var(--wp-top) center top / 100% auto no-repeat, var(--wp-bot) center bottom / 100% auto no-repeat, var(--wp-mid) center / 100% 100% no-repeat;
+  background: linear-gradient(var(--wp-veil), var(--wp-veil)), var(--wp-top) center top / 100% auto no-repeat, var(--wp-bot) center bottom / 100% auto no-repeat, var(--wp-mid) center / 100% 100% no-repeat;
   background-color: #02403c;
   color: var(--ivory);
   font-family: var(--font-body), var(--font-ml), system-ui, sans-serif;
@@ -41,8 +41,11 @@ html[data-theme="light"] { --wp-top: url("/img/bg-light-1448-top.webp"); --wp-mi
 @media (min-width: 1400px) { :root { --wp-top: url("/img/bg-dark-2560-top.webp"); --wp-mid: url("/img/bg-dark-2560-mid.webp"); --wp-bot: url("/img/bg-dark-2560-bot.webp"); } html[data-theme="light"] { --wp-top: url("/img/bg-light-2560-top.webp"); --wp-mid: url("/img/bg-light-2560-mid.webp"); --wp-bot: url("/img/bg-light-2560-bot.webp"); } }
 @media (max-width: 700px) { :root { --wp-top: url("/img/bg-dark-1080-top.webp"); --wp-mid: url("/img/bg-dark-1080-mid.webp"); --wp-bot: url("/img/bg-dark-1080-bot.webp"); } html[data-theme="light"] { --wp-top: url("/img/bg-light-1080-top.webp"); --wp-mid: url("/img/bg-light-1080-mid.webp"); --wp-bot: url("/img/bg-light-1080-bot.webp"); } }
 html { min-height: 100%; }
+/* softens the wallpaper: a veil of the page colour over it (raise the alpha to fade it more) */
+:root { --wp-veil: rgba(2, 64, 60, 0.4); }
+html[data-theme="light"] { --wp-veil: rgba(232, 248, 239, 0.4); }
 /* phones and tablets: the tab bar covers the foot of the page, so lift the wave above it */
-@media (max-width: 860px) { body { background-position: center top, center calc(100% - 66px), center; } }
+@media (max-width: 860px) { body { background-position: 0 0, center top, center calc(100% - 66px), center; } }
 a { color: inherit; text-decoration: none; }
 ::selection { background: var(--gold); color: var(--bg); }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -431,7 +434,7 @@ div.card:hover { border-color: rgba(166, 196, 32, 0.3); }
 
 /* section cards */
 .nav-cards { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px 26px; }
-.nav-card { display: flex; align-items: center; gap: 12px; min-height: 88px; padding: 16px 16px; font-size: 0.95rem; white-space: nowrap; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1); background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06) 70%); box-shadow: 0 10px 28px -16px rgba(0, 0, 0, 0.55); backdrop-filter: blur(6px); font-family: var(--font-display), var(--font-ml), serif; font-weight: 600; color: var(--ivory); transition: transform 0.4s var(--ease), border-color 0.3s, box-shadow 0.4s var(--ease); }
+.nav-card { display: flex; align-items: center; gap: 12px; min-height: 88px; padding: 16px 16px; font-size: 0.95rem; white-space: nowrap; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1); background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06) 70%); box-shadow: 0 10px 28px -16px rgba(0, 0, 0, 0.55); backdrop-filter: blur(6px); color: var(--ivory); transition: transform 0.4s var(--ease), border-color 0.3s, box-shadow 0.4s var(--ease); }
 .nav-ic { display: grid; place-items: center; width: 50px; height: 50px; flex: none; border-radius: 50%; color: var(--gold-hi); }
 .nav-ic svg { width: 36px; height: 36px; }
 .ui-ic { display: inline-block; width: 20px; height: 20px; flex: none; background: currentColor; }
