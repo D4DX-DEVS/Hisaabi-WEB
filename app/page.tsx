@@ -55,7 +55,7 @@ export default function Home() {
   const { token } = useAuth();
   const waiting = !!token && !quoteText && (!fridayDone || dq.loading);
 
-  const dateRow = <p className="home-date"><CalendarDays size={18} aria-hidden /> {now.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })} - {hijri(now)}</p>;
+  const dateRow = (label?: string) => <p className="home-date"><CalendarDays size={18} aria-hidden /> {label && <><b>{label}</b> · </>}{now.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })} - {hijri(now)}</p>;
 
   return (
     <>
@@ -76,15 +76,14 @@ export default function Home() {
       <section className="home-hero">
         {waiting ? <div style={{ minHeight: 300 }} aria-busy="true" /> : quote && quoteText ? (
           <motion.div initial="hide" animate="show" variants={{ show: { transition: { staggerChildren: 0.18 } } }}>
-            <motion.div variants={RISE}>{dateRow}</motion.div>
-            <motion.p variants={RISE} className="gold home-kicker">Today&apos;s quote</motion.p>
+            <motion.div variants={RISE}>{dateRow("Today's quote")}</motion.div>
             {quote.text && <motion.p variants={RISE} className="ar ar-text" style={{ fontSize: "clamp(1.3rem, 1.9vw, 1.75rem)", lineHeight: 1.85, color: "var(--gold)", textAlign: "right", width: "fit-content", maxWidth: "100%", marginRight: "auto", whiteSpace: "pre-line" }}>{quote.text.trim()}</motion.p>}
             <motion.p variants={RISE} className={"display" + (lang === "urdu" ? " ur" : "")} dir={lang === "urdu" ? "rtl" : undefined} style={{ fontSize: "clamp(1.05rem, 1.4vw, 1.3rem)", lineHeight: lang === "urdu" ? 2 : 1.35, color: "var(--ivory)", marginTop: 6 }}>{quoteText}</motion.p>
             <motion.span variants={RISE} className="home-accent" />
           </motion.div>
         ) : (
           <div>
-            {dateRow}
+            {dateRow()}
             <h1 className="display home-greet">
               {intro ? Array.from(GREETING).map((ch, i) => (
                 <motion.span key={i} style={{ display: "inline-block", whiteSpace: "pre" }} initial={{ opacity: 0, y: "0.35em", filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ delay: 0.15 + i * 0.045, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>{ch}</motion.span>
