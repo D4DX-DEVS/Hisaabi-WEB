@@ -33,8 +33,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 /* page picture: one image per theme, fixed behind everything (a pseudo-element, since fixed backgrounds jump on iOS) */
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("/img/bg-dark@2x.jpg") center / 100% 100% no-repeat; }
-html[data-theme="light"] body::before { background-image: url("/img/bg-light@2x.jpg"); }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("/img/bg-dark.jpg") center / 100% 100% no-repeat; }
+html[data-theme="light"] body::before { background-image: url("/img/bg-light.jpg"); }
 a { color: inherit; text-decoration: none; }
 ::selection { background: var(--gold); color: var(--bg); }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
