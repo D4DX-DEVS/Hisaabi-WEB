@@ -25,17 +25,16 @@
 * { box-sizing: border-box; }
 html { color-scheme: dark; }
 body {
-  background:
-    radial-gradient(1100px 650px at 80% -12%, rgba(46, 140, 70, 0.28), transparent 64%),
-    radial-gradient(1000px 520px at 70% 115%, rgba(20, 90, 44, 0.5), transparent 62%),
-    linear-gradient(180deg, #0a2a1c, var(--bg) 60%, #08200f);
-  background-attachment: fixed;
+  background-color: #02403c;
   color: var(--ivory);
   font-family: var(--font-body), var(--font-ml), system-ui, sans-serif;
   line-height: 1.6;
   font-size: 15px;
   -webkit-font-smoothing: antialiased;
 }
+/* page picture: one image per theme, fixed behind everything (a pseudo-element, since fixed backgrounds jump on iOS) */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("/img/bg-dark@2x.jpg") center / 100% 100% no-repeat; }
+html[data-theme="light"] body::before { background-image: url("/img/bg-light@2x.jpg"); }
 a { color: inherit; text-decoration: none; }
 ::selection { background: var(--gold); color: var(--bg); }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -340,13 +339,7 @@ html[data-theme="light"] {
   --surface: #ffffff;
   --lift: 0 1px 2px rgba(21, 35, 43, 0.04), 0 12px 32px -20px rgba(21, 35, 43, 0.22);
 }
-html[data-theme="light"] body {
-  background:
-    radial-gradient(1100px 600px at 82% -10%, rgba(120, 205, 140, 0.3), transparent 62%),
-    radial-gradient(900px 500px at 40% 115%, rgba(150, 215, 120, 0.25), transparent 60%),
-    linear-gradient(180deg, #f7fcf8, var(--bg));
-  background-attachment: fixed;
-}
+html[data-theme="light"] body { background-color: #e8f8ef; }
 html[data-theme="light"] ::selection { background: #cfe65e; color: #15232b; }
 html[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(21, 35, 43, 0.16); }
 html[data-theme="light"] .rail a.on { color: #0e3a12; }
@@ -442,14 +435,7 @@ html[data-theme="light"] .nav-card { background: #fff; border-color: rgba(30, 10
 html[data-theme="light"] .nav-ic { background: none; color: var(--gold); }
 
 /* decoration */
-.home-glow { position: absolute; top: -120px; right: -80px; width: min(900px, 80vw); height: 620px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(110, 210, 130, 0.38), rgba(60, 160, 95, 0.18) 55%, transparent); }
-html[data-theme="light"] .home-glow { opacity: 0.35; }
-.home-mosque { position: absolute; top: 0; right: 0; width: min(760px, 62vw); height: auto; z-index: -1; opacity: 0.55; pointer-events: none; }
-.home-mosque-win { fill: var(--bg); }
-.home-waves { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; height: 120px; object-fit: fill; z-index: -1; opacity: 0.95; pointer-events: none; }
-html[data-theme="light"] .home-mosque { opacity: 0.4; filter: brightness(2.2) saturate(0.85); }
 html[data-theme="light"] .home-greet { color: #163a2c; }
-html[data-theme="light"] .home-waves { opacity: 0.9; }
 /* phones: same design, scaled down; cards two across */
 @media (max-width: 560px) {
   .home-hero { gap: 26px; margin-bottom: 30px; }
@@ -462,11 +448,6 @@ html[data-theme="light"] .home-waves { opacity: 0.9; }
   .nav-ic svg { width: 22px; height: 22px; }
   .nav-ic .ui-ic { width: 28px; height: 28px; }
   .nav-go { width: 16px; }
-  .home-mosque { top: 70px; right: 0; width: 80vw; opacity: 0.55; }
-  .home-glow { top: -20px; right: -35vw; width: 130vw; height: 300px; }
-  .home-waves { bottom: 64px; height: 56px; }
-  html[data-theme="light"] .home-mosque { opacity: 0.26; }
-  html[data-theme="light"] .home-waves { opacity: 0.55; }
 }
 /* hills at the foot of the sidebar: a background layer, so it stays at the bottom edge while the menu scrolls */
 .rail { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 248 140' preserveAspectRatio='none'%3E%3Cpath fill='rgba(166,196,32,0.07)' d='M0 60c50-30 110 10 160-10s70-20 88-12v102H0z'/%3E%3Cpath fill='rgba(166,196,32,0.07)' d='M0 100c60-30 120 10 248-10v50H0z'/%3E%3C/svg%3E") bottom / 100% 140px no-repeat local, linear-gradient(180deg, rgba(4, 20, 12, 0.18), rgba(4, 20, 12, 0.32)); }

@@ -1,5 +1,4 @@
 "use client";
-import Backdrop from "./Backdrop";
 import { uiIcon, type IconType } from "./UiIcon";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -126,7 +125,6 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         {/* sits on the sidebar's edge, outside it, so the scrolling sidebar can't clip it */}
         <button type="button" className={"rail-toggle" + (mini ? " mini" : "")} onClick={toggleRail} aria-label={mini ? "Expand sidebar" : "Collapse sidebar"} title={mini ? "Expand sidebar" : "Collapse sidebar"}>{mini ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}</button>
         <main className="main">
-          <Backdrop />
           <div className="page">
             <div className="topbar">
               <Link href="/" className="logo-m" aria-label="Hisaabi home">
