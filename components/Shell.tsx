@@ -95,7 +95,7 @@ function TabBar() {
   );
 }
 
-const SUPPORT = process.env.NEXT_PUBLIC_SUPPORT_URL;
+const SUPPORT = process.env.NEXT_PUBLIC_SUPPORT_URL || "https://support.hisaabi.faith/";
 /** Opens the same support page as the app's Support Us button. */
 function Support({ className }: { className: string }) {
   if (!SUPPORT) return null;
